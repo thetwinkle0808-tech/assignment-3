@@ -1,0 +1,254 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* Desktop Layout */
+.container {
+    display: grid;
+    grid-template-columns: 180px 1fr 1fr;
+    grid-template-rows: 100px 400px 1fr 200px;
+    min-height: 100vh;
+}
+
+.header {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    background-color: #1a2332;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.menu {
+    grid-column: 2 / 4;
+    grid-row: 1 / 2;
+    background-color: #dc2288;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    transition: transform 0.3s ease;
+}
+
+.menu a:hover {
+    transform: translateY(-3px);
+}
+
+/* ✅ HERO IMAGE CHANGED */
+.hero {
+    grid-column: 1 / 4;
+    grid-row: 2 / 3;
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.9), rgba(74, 144, 226, 0.7)),
+                url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-text {
+    color: white;
+    text-align: center;
+    z-index: 1;
+    animation: fadeInUp 1.5s ease;
+}
+
+.hero-text h1 {
+    font-size: 56px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-text p {
+    font-size: 24px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main {
+    grid-column: 1 / 3;
+    grid-row: 3 / 4;
+    background-color: #2c3e50;
+    color: white;
+    padding: 40px;
+}
+
+.main h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.main p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* ✅ SIDE IMAGE CHANGED */
+.image {
+    grid-column: 3 / 4;
+    grid-row: 3 / 4;
+    background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800') center/cover;
+}
+
+.extra {
+    grid-column: 3 / 4;
+    grid-row: 4 / 5;
+    background-color: #235e6e;
+    color: white;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.extra h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.extra p {
+    font-size: 16px;
+}
+
+.banner {
+    grid-column: 1 / 3;
+    grid-row: 4 / 5;
+    background-color: #cedadb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.banner-content {
+    text-align: center;
+}
+
+.banner-content h3 {
+    font-size: 32px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.banner-content button {
+    padding: 12px 30px;
+    font-size: 18px;
+    background-color: #64a3e3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.banner-content button:hover {
+    background-color: #1a2332;
+    transform: scale(1.05);
+}
+
+/* Tablet Layout */
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 110px 1fr 1fr;
+        grid-template-rows: 100px 350px 1fr 180px 180px;
+    }
+
+    .menu {
+        grid-column: 1 / 2;
+        grid-row: 2 / 5;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .hero {
+        grid-column: 2 / 4;
+        grid-row: 1 / 3;
+    }
+
+    .main {
+        grid-column: 2 / 4;
+        grid-row: 3 / 4;
+        padding: 30px;
+    }
+
+    .banner {
+        grid-column: 2 / 4;
+        grid-row: 4 / 5;
+    }
+
+    .extra {
+        grid-column: 1 / 3;
+        grid-row: 5 / 6;
+    }
+
+    .image {
+        grid-column: 3 / 4;
+        grid-row: 5 / 6;
+    }
+}
+
+/* Mobile Layout */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+        grid-template-rows: 80px 60px 300px auto 180px 150px 200px;
+    }
+
+    .menu {
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .hero-text h1 {
+        font-size: 32px;
+    }
+
+    .hero-text p {
+        font-size: 16px;
+    }
+
+    .main {
+        padding: 25px;
+    }
+
+    .main h2 {
+        font-size: 28px;
+    }
+
+    .main p {
+        font-size: 16px;
+    }
+
+    .banner-content h3 {
+        font-size: 24px;
+    }
+}
